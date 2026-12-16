@@ -267,6 +267,30 @@
             : `<iframe src="${m.embed}" loading="lazy" title="${m.title}"></iframe>`
         }</div>`
       : "";
+    // The photo sits in its own column that just caps width/height and lets
+    // the browser pick whichever one actually constrains it — so a tall
+    // kiosk-map scan, a wide trail map, and a square map all look right
+    // without any per-map sizing. The text sits alongside it on wide
+    // screens and stacks below it once things get narrow (see
+    // .map-detail-layout in style.css). If there's no description or link
+    // yet, the info column is skipped and the media is just centered.
+    const hasInfo = !!(m.description || linkBtn);
+    // Most maps show a single photo, but a couple of entries (e.g. the two
+    // "trippy terrain" pieces) are meant to be shown together — set the
+    // optional `photo2` field in content.js and it stacks below the main one.
+    const photos = [m.photo, m.photo2].filter(Boolean);
+    const media = `
+      <div class="map-detail-media">
+        ${photos.map((p) => `<img class="map-detail-photo" src="${p}" alt="${m.title}">`).join("")}
+        ${embed}
+      </div>`;
+    const info = hasInfo
+      ? `
+      <div class="map-detail-info">
+        ${m.description ? `<p class="map-detail-desc">${m.description}</p>` : ""}
+        ${linkBtn ? `<div class="map-detail-actions">${linkBtn}</div>` : ""}
+      </div>`
+      : "";
     return `
       <div class="screen screen-inner">
         <div class="screen-wrap">
@@ -276,10 +300,10 @@
           </button>
           <div class="map-detail-cat">${m.cat}</div>
           <h2 class="screen-heading">${m.title}</h2>
-          <img class="map-detail-photo" src="${m.photo}" alt="${m.title}">
-          <p class="map-detail-desc">${m.description || ""}</p>
-          ${embed}
-          <div class="map-detail-actions">${linkBtn}</div>
+          <div class="map-detail-layout${hasInfo ? "" : " media-only"}">
+            ${media}
+            ${info}
+          </div>
         </div>
       </div>`;
   }

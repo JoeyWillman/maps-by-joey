@@ -229,11 +229,32 @@ header.site-header {
 .map-card-label .cat { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .map-card-label .title { font-size: 14px; font-weight: 600; line-height: 1.3; }
 
-/* ---------- Map detail ---------- */
-.map-detail-photo { max-width: 100%; max-height: 62vh; display: block; margin: 0 auto 28px; }
+/* ---------- Map detail ----------
+   Media (photo + optional embed) sits in its own column next to the write-up
+   on wide screens, and stacks above it on narrow ones. The column caps both
+   width and height and lets the browser pick whichever one actually binds,
+   so a tall kiosk scan, a wide trail map, and a square map all sit at a
+   sensible size without per-map tuning.
+   The photo gets the same thin-line border already used on the link button
+   and the embed box below it — just enough to feel framed without putting
+   the whole page inside a boxed-in panel. */
 .map-detail-cat { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.map-detail-desc { font-size: 16px; line-height: 1.7; color: var(--body); max-width: 760px; margin: 18px 0 28px; }
-.map-detail-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+.map-detail-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px; margin-top: 12px; }
+.map-detail-layout.media-only { justify-content: center; }
+.map-detail-media { flex: 1 1 420px; max-width: 560px; min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.map-detail-layout.media-only .map-detail-media { max-width: 680px; }
+.map-detail-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line-soft);
+}
+.map-detail-info { flex: 1 1 320px; max-width: 480px; min-width: 240px; padding-top: 6px; }
+.map-detail-desc { font-size: 16px; line-height: 1.7; color: var(--body); margin: 0 0 28px; }
+.map-detail-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 .map-link-btn {
   display: inline-flex;
   align-items: center;
@@ -243,8 +264,13 @@ header.site-header {
   font-family: var(--hand);
   font-size: 19px;
 }
-.map-embed-wrap { position: relative; width: 100%; padding-top: 62%; border: 1px solid var(--line-soft); margin-bottom: 20px; }
+.map-embed-wrap { position: relative; width: 100%; padding-top: 62%; border: 1px solid var(--line-soft); margin-top: 20px; }
 .map-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+@media (max-width: 860px) {
+  .map-detail-layout { flex-direction: column; gap: 28px; }
+  .map-detail-media, .map-detail-layout.media-only .map-detail-media { max-width: 100%; }
+  .map-detail-info { max-width: 100%; }
+}
 
 /* ---------- Timeline ---------- */
 .timeline-group { position: relative; padding-left: 8px; margin-bottom: 8px; }
