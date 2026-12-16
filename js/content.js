@@ -203,6 +203,31 @@ const JOURNAL = [
   { img: "assets/journal/lake.jpg", caption: "Doubtful Lake at North Cascades National Park" },
   { img: "assets/journal/ridge.jpg", caption: "Maple Pass with the Boys" },
   { img: "assets/journal/sunset.jpg", caption: "Sunrise from Sahale Glacier" },
+  { img: "assets/journal/shishi.jpg", caption: "Rugged Rocks on Shi Shi Beach" },
+  { img: "assets/journal/mountaingoat.jpg", caption: "Mountain Goat on Sahale Glacier" },
+  { img: "assets/journal/atitlan.jpg", caption: "Kayaking on Lake Atitlan" },
+  { img: "assets/journal/bigbuffalo.jpg", caption: "World's Largest Buffalo" },
+  { img: "assets/journal/maggot.jpg", caption: "Maggotfest 2026" },
+  { img: "assets/journal/marmot.jpg", caption: "Marmot at North Cascades National Park" },
+  { img: "assets/journal/picrock.jpg", caption: "Kayaking at Pictured Rocks National Lakeshore" },
+  { img: "assets/journal/sleepbear.jpg", caption: "Hiking at Sleeping Bear Dunes National Lakeshore" },
+  { img: "assets/journal/teddy.jpg", caption: "Theodore Roosevelt National Park" },
+  { img: "assets/journal/tikal.jpg", caption: "Exploring Tikal" },
+  { img: "assets/journal/angelslanding.jpg", caption: "View from Angels Landing" },
+  { img: "assets/journal/coast.jpg", caption: "Sunrise on the Olympic Coast" },
+  { img: "assets/journal/concrete.jpg", caption: "Hanging out in Concrete, WA" },
+  { img: "assets/journal/fairyland.jpg", caption: "Storybook vibes at Mt. Rainier National Park" },
+  { img: "assets/journal/firetower.jpg", caption: "Gobblers Knob fire tower" },
+  { img: "assets/journal/fishing.jpg", caption: "Slaying Blue Gill in the BWCA" },
+  { img: "assets/journal/lakegeorge.jpg", caption: "Snowy day at Lake George" },
+  { img: "assets/journal/lighthouse.jpg", caption: "Lighthouse at Pictured Rocks National Lakeshore" },
+  { img: "assets/journal/pnp.jpg", caption: "Point No Point Lighthouse" },
+  { img: "assets/journal/portage.jpeg", caption: "First Portage in the BWCA" },
+  { img: "assets/journal/rockybeach.jpg", caption: "Rocky Beach on the Olympic Coast" },
+  { img: "assets/journal/royalbasin.jpeg", caption: "Royal Basin in Olympic National Park" },
+  { img: "assets/journal/sahalesunrise.jpg", caption: "Beautiful sunrise at Sahale Glacier" },
+  { img: "assets/journal/skyline.jpg", caption: "Skyline hike in Mt. Rainier National Park" },
+  { img: "assets/journal/stormking.jpg", caption: "Storm King in Olympic National Park" },
 ];
 
 /* ---------- ABOUT ---------- */
@@ -217,8 +242,8 @@ const ABOUT = {
   // Add, remove, or reorder links freely. `icon` can point to any square icon.
   links: [
     { label: "Email", icon: "assets/icons/email.png", href: "mailto:willman.joey@gmail.com" },
-    { label: "Instagram", icon: "assets/icons/instagram.png", href: "#" },
-    { label: "LinkedIn", icon: "assets/icons/linkedin.png", href: "#" },
+    { label: "Instagram", icon: "assets/icons/instagram.png", href: "https://www.instagram.com/joeywillman" },
+{ label: "LinkedIn", icon: "assets/icons/linkedin.png", href: "https://www.linkedin.com/in/josephwillman" },
   ],
   // Small decorative doodles scattered beside the bio on wide screens (hidden on mobile).
   doodles: [

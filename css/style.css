@@ -114,6 +114,8 @@ header.site-header {
 
 /* ---------- Hero ---------- */
 .screen-hero {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -123,9 +125,18 @@ header.site-header {
   text-align: center;
   min-height: calc(100vh - 64px);
 }
-.screen-hero .banner { width: 100%; max-width: 440px; height: auto; display: block; }
-.screen-hero .tagline { max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--body-soft); margin: 0; }
+.screen-hero .banner { position: relative; z-index: 1; width: 100%; max-width: 440px; height: auto; display: block; }
+.screen-hero .tagline { position: relative; z-index: 1; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--body-soft); margin: 0; }
+.screen-hero .down-btn { position: relative; z-index: 1; }
 .screen-hero .down-btn img { width: 30px; height: 30px; transform: rotate(180deg); display: block; }
+
+/* Scattered mini frames / taped photos / icons behind the hero banner.
+   Reuses .framed-photo and .journal-tape — nothing new to maintain there. */
+.hero-deco-wrap { position: absolute; inset: 0; z-index: 0; }
+.hero-deco { position: absolute; }
+@media (max-width: 760px) {
+  .hero-deco-wrap { display: none !important; }
+}
 
 /* ---------- Icon nav ---------- */
 .screen-iconnav {
@@ -302,14 +313,15 @@ header.site-header {
 .about-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .about-links img { width: 32px; height: 32px; display: block; }
 .about-doodle { position: absolute; pointer-events: none; z-index: 2; }
-@media (max-width: 760px) {
+/* Below ~1100px the bio text reaches the doodle column, so hide them. */
+@media (max-width: 1100px) {
   .about-doodle { display: none; }
 }
 .about-footer {
   max-width: var(--max);
   margin: 56px auto 0;
-  width: 100%;
-  padding-top: 24px;
+  width: calc(100% - 48px);
+  padding: 24px 0 32px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
@@ -319,5 +331,5 @@ header.site-header {
 }
 .about-footer .foot-mark { font-family: var(--hand); font-size: 20px; }
 .about-footer .foot-copy { font-size: 12px; color: var(--muted2); }
-.screen-about { display: flex; flex-direction: column; min-height: calc(100vh - 64px); }
+.screen-about { display: flex; flex-direction: column; min-height: calc(100vh - 64px); overflow-x: clip; }
 .screen-about .screen-wrap.main { flex: 1 1 auto; width: 100%; }

@@ -8,7 +8,7 @@
 
   const root = document.getElementById("screen-root");
 
-  /* ---------- Frame shapes (Maps gallery + About headshot) ----------
+  /* ---------- Frame shapes (Maps gallery + About headshot + Hero gallery) ----------
      Aspect ratios come from the actual hand-drawn frame artwork so the
      mask lines up with the frame outline. */
   const FRAME_RATIOS = {
@@ -84,6 +84,7 @@
 
   function render() {
     const { screen, param } = parseRoute();
+    closeMobileMenu();
     window.scrollTo(0, 0);
     switch (screen) {
       case "maps":
@@ -110,14 +111,24 @@
         wireHero();
         break;
     }
+    // Every inner screen has a Back button; wire them all in one place.
+    root.querySelectorAll(".back-btn").forEach((btn) => {
+      btn.addEventListener("click", () => go(btn.dataset.nav));
+    });
   }
 
   window.addEventListener("hashchange", render);
 
-  /* ---------- Hero ---------- */
+  /* ---------- Hero ----------
+     A scattered gallery of mini framed maps, taped photos, and icons sits
+     behind the banner — same framedPhoto()/tape pieces as the Maps and
+     Journal screens, just smaller and positioned absolutely. Hidden on
+     narrow screens (see .hero-deco-wrap in style.css), so there's nothing
+     to keep in sync for mobile. */
   function renderHero() {
     return `
       <div class="screen screen-hero">
+        ${renderHeroDeco()}
         <img class="banner" src="assets/photos/banner.png" alt="${SITE.wordmark}">
         <p class="tagline">${SITE.heroTagline}</p>
         <button class="down-btn" id="hero-down-btn" aria-label="Explore the site">
@@ -127,6 +138,56 @@
   }
   function wireHero() {
     document.getElementById("hero-down-btn").addEventListener("click", () => go("iconnav"));
+  }
+
+  function heroFrameDeco(photo, shape, top, left, width, rot, opacity) {
+    if (!photo) return "";
+    return `
+      <div class="hero-deco" style="top:${top}; left:${left}; width:${width}px; transform: translate(-50%,-50%) rotate(${rot}deg); opacity:${opacity};">
+        ${framedPhoto(photo, shape)}
+      </div>`;
+  }
+  function heroTapeDeco(photo, top, left, width, cardRot, presetIndex, opacity) {
+    if (!photo) return "";
+    const preset = TAPE_PRESETS[presetIndex % TAPE_PRESETS.length];
+    const tape = preset.map(tapePieceHtml).join("");
+    return `
+      <div class="hero-deco" style="top:${top}; left:${left}; width:${width}px; transform: translate(-50%,-50%) rotate(${cardRot}deg); opacity:${opacity};">
+        <div class="journal-photo-wrap">
+          <img class="journal-photo" src="${photo}" alt="">
+          ${tape}
+        </div>
+      </div>`;
+  }
+  function heroIconDeco(src, top, left, width, rot, opacity) {
+    return `
+      <div class="hero-deco" style="top:${top}; left:${left}; width:${width}px; transform: translate(-50%,-50%) rotate(${rot}deg); opacity:${opacity};">
+        <img src="${src}" alt="" aria-hidden="true" style="width:100%; display:block;">
+      </div>`;
+  }
+
+  function renderHeroDeco() {
+    const maps = MAPS.filter((m) => m.photo);
+    const pieces = [];
+
+    // Mini framed maps, left + right margins — reuses whatever's in MAPS,
+    // so new maps automatically have a chance to show up here too.
+    if (maps[0]) pieces.push(heroFrameDeco(maps[0].photo, maps[0].frameShape, "16%", "10%", 108, -8, 0.85));
+    if (maps[1]) pieces.push(heroFrameDeco(maps[1].photo, maps[1].frameShape, "62%", "12%", 94, 7, 0.8));
+    if (maps[0]) pieces.push(heroFrameDeco(maps[0].photo, "oval", "20%", "88%", 90, 10, 0.75));
+
+    // A couple of taped scrapbook photos from the Journal.
+    if (JOURNAL[0]) pieces.push(heroTapeDeco(JOURNAL[0].img, "76%", "89%", 118, -5, 0, 0.9));
+    if (JOURNAL[1]) pieces.push(heroTapeDeco(JOURNAL[1].img, "9%", "80%", 102, 4, 2, 0.85));
+
+    // Doodle icons scattered around the edges.
+    pieces.push(heroIconDeco("assets/icons/compass.png", "44%", "6%", 48, -10, 0.55));
+    pieces.push(heroIconDeco("assets/icons/camera.png", "90%", "25%", 44, 8, 0.5));
+    pieces.push(heroIconDeco("assets/icons/map.png", "6%", "24%", 46, 6, 0.55));
+    pieces.push(heroIconDeco("assets/icons/timeline/turtle.png", "50%", "93%", 44, -12, 0.5));
+    pieces.push(heroIconDeco("assets/icons/timeline/audubon-binoculars.png", "92%", "76%", 46, 10, 0.55));
+
+    return `<div class="hero-deco-wrap" aria-hidden="true">${pieces.join("")}</div>`;
   }
 
   /* ---------- Icon nav ---------- */
@@ -229,9 +290,6 @@
         btn.addEventListener("click", () => go("maps/" + btn.dataset.map));
       });
     }
-    document.querySelectorAll(".back-btn").forEach((btn) => {
-      btn.addEventListener("click", () => go(btn.dataset.nav));
-    });
   }
 
   /* ---------- Timeline ---------- */
@@ -327,7 +385,7 @@
         <div class="screen-wrap">
           ${backButton()}
           <h2 class="screen-heading">From the Field</h2>
-          <p class="screen-sub">Film photos, trail notes, and adventures.</p>
+          <p class="screen-sub"></p>
           <div class="journal-gallery">${cards}</div>
         </div>
       </div>`;
@@ -339,9 +397,6 @@
         const i = Number(card.dataset.index);
         openLightbox(JOURNAL[i]);
       });
-    });
-    document.querySelectorAll(".back-btn").forEach((btn) => {
-      btn.addEventListener("click", () => go(btn.dataset.nav));
     });
   }
 
@@ -373,10 +428,14 @@
                   style="top:${p.top}; left:${p.left}; width:${p.size}px; height:auto; transform:rotate(${p.rot}deg); opacity:0.5;">`;
       })
       .join("");
+    // Links with no real URL yet (href "#" or empty) are hidden rather than
+    // rendered — a "#" href would trip the router and bounce to the home page.
     const links = ABOUT.links
-      .map(
-        (l) => `<a href="${l.href}" aria-label="${l.label}"><img src="${l.icon}" alt=""></a>`
-      )
+      .filter((l) => l.href && l.href !== "#")
+      .map((l) => {
+        const external = /^https?:/i.test(l.href) ? ` target="_blank" rel="noopener"` : "";
+        return `<a href="${l.href}" aria-label="${l.label}"${external}><img src="${l.icon}" alt=""></a>`;
+      })
       .join("");
     return `
       <div class="screen screen-about">
