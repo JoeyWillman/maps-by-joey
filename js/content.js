@@ -53,6 +53,11 @@ const NAV_ITEMS = [
            versions of the same piece), set a second image path here and
            it's shown stacked below `photo` on the detail page. Leave it
            out for ordinary single-photo maps.
+   - featured: OPTIONAL. Set to true to have this map's photo show up as
+           one of the three decorative thumbnails on the home screen.
+           Mark exactly three maps as featured — renderHeroDeco() in
+           main.js uses the first three it finds (in the order they
+           appear below). Leave it off (or false) for everything else.
 
    To add a new map: copy one of the blocks below, give it a new unique id,
    and fill in the fields. To remove one, delete its block.
@@ -243,6 +248,7 @@ const MAPS = [
     cat: "#30DayMapChallenge",
     photo: "assets/photos/maps/bermudatriangle.png",
     frameShape: "square",
+    featured: true,
     description:
       "A map of the Bermuda Triangle, leaning into its reputation as a gateway to another dimension — somewhere between geography and legend.",
     link: null,
@@ -320,6 +326,7 @@ const MAPS = [
     cat: "#30DayMapChallenge",
     photo: "assets/photos/maps/anwr.png",
     frameShape: "tall",
+    featured: true,
     description:
       "A map of the Arctic National Wildlife Refuge showing proposed oil-lease areas overlapping Porcupine caribou calving grounds, illustrating the conservation trade-offs at stake.",
     link: null,
@@ -376,6 +383,7 @@ const MAPS = [
     photo: "assets/photos/maps/greatrange.png",
     photo2: "assets/photos/maps/fujimap.png",
     frameShape: "square",
+    featured: true,
     description:
       "Two trippy terrain visualizations built from a tutorial by cartographer John Nelson — the Great Range Wilderness in New York's Adirondack Park, and Mt. Fuji in Japan.",
     link: null,

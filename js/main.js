@@ -167,14 +167,16 @@
   }
 
   function renderHeroDeco() {
-    const maps = MAPS.filter((m) => m.photo);
+    // Home-screen thumbnails come from whichever maps are flagged
+    // `featured: true` in content.js — mark exactly three there to
+    // control what shows up here.
+    const maps = MAPS.filter((m) => m.photo && m.featured);
     const pieces = [];
 
-    // Mini framed maps, left + right margins — reuses whatever's in MAPS,
-    // so new maps automatically have a chance to show up here too.
+    // Mini framed maps, left + right margins.
     if (maps[0]) pieces.push(heroFrameDeco(maps[0].photo, maps[0].frameShape, "16%", "10%", 108, -8, 0.85));
     if (maps[1]) pieces.push(heroFrameDeco(maps[1].photo, maps[1].frameShape, "62%", "12%", 94, 7, 0.8));
-    if (maps[0]) pieces.push(heroFrameDeco(maps[0].photo, "oval", "20%", "88%", 90, 10, 0.75));
+    if (maps[2]) pieces.push(heroFrameDeco(maps[2].photo, "oval", "20%", "88%", 90, 10, 0.75));
 
     // A couple of taped scrapbook photos from the Journal.
     if (JOURNAL[0]) pieces.push(heroTapeDeco(JOURNAL[0].img, "76%", "89%", 118, -5, 0, 0.9));
